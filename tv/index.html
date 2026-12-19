@@ -118,7 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       <div class="layer" id="prize">
         <span class="k">MIMOŘÁDNÁ VÝHRA</span>
         <div class="t">Roční předplatné</div>
-        <div class="b">Lepsi.tv</div>
+        <div class="b">Lepší.TV</div>
         <div class="s">pro Maminku na celých 12 měsíců</div>
       </div>
       <div class="flash" id="flash"></div>
@@ -231,8 +231,8 @@ function finale(){
   $('sub').textContent = 'Krrrr… technická porucha… ';
   timer = setTimeout(() => {
     noise(false); show('prize'); chime(false); confetti();
-    $('sub').textContent = 'Mimořádná výhra pro Maminku: roční předplatné Lepsi.tv!';
-    if (voiceOn) speak('Maminko, veselé Vánoce! Dostáváš roční předplatné internetové televize Lepši tv.', () => {});
+    $('sub').textContent = 'Mimořádná výhra pro Maminku: roční předplatné Lepší.TV!';
+    if (voiceOn) speak('Maminko, veselé Vánoce! Dostáváš roční předplatné internetové televize Lepší té vé.', () => {});
     try { navigator.vibrate && navigator.vibrate([80,60,160]); } catch(_){}
     $('card').classList.add('show');
     setTimeout(() => $('card').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'}), 1600);

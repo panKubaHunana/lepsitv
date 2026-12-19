@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV Maminka 24</title>
+<meta name="claude:search" content="Vtipné vánoční televizní zprávy v mobilu. Po zapnutí staré televize moderátor se Santovou čepicí čte žertovné vánoční zprávy, počasí a dopravu, až vysílání přeruší mimořádná zpráva o dárku: voucher na roční předplatné internetové televize. Falešná TV, parodie zpráv, dárkový poukaz.">
+<meta name="theme-color" content="#14101f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--room:#14101f;--wood:#5b3a24;--red:#d7192f;--gold:#f2c14e;--snow:#fffaf0;--blue:#123a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a2142,var(--room) 70%);color:var(--snow);font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:560px;margin:0 auto;padding:22px 14px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{font-family:Pacifico,cursive;font-weight:400;color:var(--gold);font-size:clamp(30px,9vw,42px);line-height:1.1;margin:4px 0 0;text-align:center}
+.lead{margin:0;text-align:center;max-width:34ch;opacity:.9}
+/* televize */
+.tv{width:100%;background:linear-gradient(180deg,#6d4730,var(--wood));border-radius:26px;padding:14px 14px 18px;box-shadow:0 24px 60px #000a, inset 0 2px 0 #ffffff22}
+.screen{position:relative;aspect-ratio:4/3;border-radius:18px/22px;overflow:hidden;background:#050507;box-shadow:inset 0 0 40px #000}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000001f 2px 3px),radial-gradient(ellipse at 30% 20%,#ffffff14,#0000 50%);z-index:9}
+.tvbar{display:flex;justify-content:space-between;align-items:center;padding:10px 6px 0}
+.knobs{display:flex;gap:10px}.knobs i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9c4a3,#6b5137);display:block}
+.led{width:9px;height:9px;border-radius:50%;background:#400}.on .led{background:#3f6;box-shadow:0 0 8px #3f6}
+.brandplate{font-weight:900;font-size:12px;color:#e8d2b0;opacity:.7}
+.legs{display:flex;justify-content:space-between;width:70%;margin:-4px auto 0}.legs i{width:14px;height:22px;background:#3b2416;border-radius:0 0 6px 6px;display:block}
+/* vrstvy obrazovky */
+.layer{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.layer.vis{opacity:1}
+#off{display:flex;align-items:center;justify-content:center;color:#666;font-weight:700;font-size:15px;opacity:1}
+#studio{background:linear-gradient(180deg,#0f2f66,#071a3d)}
+#studio .wall{position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,#2b5bb055,#0000 40%),repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 40px)}
+.bug{position:absolute;top:4%;left:4%;font-weight:900;font-size:clamp(11px,3vw,15px);background:#fff;color:var(--blue);padding:2px 8px;border-radius:6px;z-index:5}
+.bug b{color:var(--red)}
+.live{position:absolute;top:4%;right:4%;display:flex;gap:6px;align-items:center;font-weight:900;font-size:clamp(11px,3vw,14px);z-index:5}
+.live span{background:var(--red);padding:1px 7px;border-radius:4px;animation:blink 1.2s infinite}
+#anchor{position:absolute;left:50%;bottom:22%;width:52%;transform:translateX(-50%)}
+#anchor .mouth{transform-origin:60px 63px;transition:transform .08s}
+.talk #anchor .mouth{animation:talk .22s infinite alternate}
+.scene-pic{position:absolute;right:5%;top:17%;width:30%;aspect-ratio:1;border-radius:10px;background:#ffffff18;border:2px solid #ffffff44;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,9vw,46px);z-index:4}
+.l3{position:absolute;left:0;right:0;bottom:11%;z-index:6}
+.l3 .kick{display:inline-block;background:var(--red);font-weight:900;font-size:clamp(10px,2.8vw,13px);padding:2px 10px;margin-left:4%}
+.l3 .title{background:#fffffff2;color:#0b1d3f;font-weight:900;font-size:clamp(13px,3.9vw,19px);line-height:1.2;padding:5px 4%}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:11%;background:var(--gold);color:#2a1d00;font-weight:900;font-size:clamp(11px,3.1vw,15px);display:flex;align-items:center;overflow:hidden;z-index:6;white-space:nowrap}
+.ticker .clock{background:#2a1d00;color:var(--gold);height:100%;display:flex;align-items:center;padding:0 8px;flex:none;z-index:1}
+.ticker .run{display:inline-block;padding-left:100%;animation:run 38s linear infinite}
+.breaking #studio{background:linear-gradient(180deg,#6b0b17,#2a0308)}
+.breaking .l3 .kick{animation:blink .6s infinite}
+#static{background:#777;z-index:7}
+#static canvas{width:100%;height:100%;display:block}
+#prize{z-index:8;background:radial-gradient(circle at 50% 40%,#1d6b4c,#0b2e22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6%;gap:2px}
+#prize .k{font-weight:900;font-size:clamp(11px,3vw,14px);background:var(--red);padding:2px 10px;border-radius:99px}
+#prize .t{font-weight:900;font-size:clamp(18px,6vw,30px);line-height:1.1;margin-top:6px}
+#prize .b{font-family:Pacifico,cursive;color:var(--gold);font-size:clamp(28px,10vw,50px);line-height:1.25}
+#prize .s{font-size:clamp(11px,3.2vw,15px);opacity:.9}
+.flash{position:absolute;inset:0;background:#fff;z-index:10;opacity:0;pointer-events:none}
+.flash.go{animation:crt .7s ease-out}
+/* subtitles + ovladač */
+.sub{min-height:3.2em;text-align:center;font-size:17px;max-width:40ch;margin:0}
+.remote{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:900;border:0;border-radius:99px;padding:12px 20px;min-height:48px;cursor:pointer;background:#ffffff1a;color:var(--snow);border:2px solid #ffffff33}
+button.power{background:var(--red);border-color:var(--red);font-size:19px;padding:14px 28px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card{display:none;width:100%;background:var(--snow);color:#222;border-radius:22px;padding:22px 20px;box-shadow:0 18px 50px #000a}
+.card.show{display:block;animation:pop .5s ease-out}
+.card h2{font-family:Pacifico,cursive;font-weight:400;color:var(--red);font-size:30px;line-height:1.15;margin:0 0 8px}
+.card p{margin:0 0 10px}
+.code{border:2px dashed #0b2e22;border-radius:12px;padding:10px 12px;margin:12px 0;background:#f4efe2}
+.code span{display:block;font-size:13px;color:#5a5040}
+.code strong{font-size:20px;letter-spacing:.04em;color:#0b2e22;overflow-wrap:anywhere}
+.sign{text-align:right;font-weight:900;color:#0b2e22}
+.note{font-size:13px;opacity:.65;text-align:center;margin:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+@keyframes blink{50%{opacity:.35}}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.3)}}
+@keyframes run{to{transform:translateX(-100%)}}
+@keyframes crt{0%{opacity:1;transform:scaleY(.01)}40%{opacity:1;transform:scaleY(1)}100%{opacity:0}}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ticker .run,.live span,.breaking .l3 .kick,.talk #anchor .mouth{animation:none}.flash.go{animation:none}.card.show{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Maminko, zapni si televizi</h1>
+  <p class="lead">Právě začínají mimořádné vánoční zprávy. Zesil si zvuk a zmáčkni červené tlačítko.</p>
+
+  <div class="tv" id="tv">
+    <div class="screen" id="screen">
+      <div class="layer" id="off">televize je vypnutá</div>
+      <div class="layer" id="studio">
+        <div class="wall"></div>
+        <div class="bug">TV <b>MAMINKA</b> 24</div>
+        <div class="live"><span>ŽIVĚ</span></div>
+        <div class="scene-pic" id="pic" aria-hidden="true">🎄</div>
+        <svg id="anchor" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M20 120c4-28 18-38 40-38s36 10 40 38z" fill="#1c1c2e"/>
+          <path d="M50 84l10 14 10-14z" fill="#fff"/><path d="M58 88h4l2 20-4 6-4-6z" fill="#d7192f"/>
+          <rect x="52" y="70" width="16" height="14" fill="#e8b48f"/>
+          <ellipse cx="60" cy="52" rx="22" ry="25" fill="#f1c19c"/>
+          <path d="M38 50c0-14 10-22 22-22s22 8 22 22c-4-8-12-11-22-11s-18 3-22 11z" fill="#6b4a2f"/>
+          <path d="M36 34c6-18 32-24 46-8l10 4-6 6c-12-6-36-8-50-2z" fill="#d7192f"/>
+          <rect x="34" y="30" width="52" height="9" rx="4.5" fill="#fff"/><circle cx="94" cy="31" r="6" fill="#fff"/>
+          <circle cx="51" cy="52" r="2.6" fill="#222"/><circle cx="69" cy="52" r="2.6" fill="#222"/>
+          <path d="M46 46q5-3 9 0M65 46q5-3 9 0" stroke="#4a3320" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse class="mouth" cx="60" cy="63" rx="6" ry="3" fill="#8a2b2b"/>
+          <circle cx="46" cy="59" r="3.5" fill="#f39a9a" opacity=".5"/><circle cx="74" cy="59" r="3.5" fill="#f39a9a" opacity=".5"/>
+        </svg>
+        <div class="l3"><span class="kick" id="kick">ZPRÁVY</span><div class="title" id="title">Dobrý večer, Maminko</div></div>
+        <div class="ticker"><span class="clock" id="clock">24:00</span><span class="run" id="run"></span></div>
+      </div>
+      <div class="layer" id="static"><canvas id="noise" width="160" height="120"></canvas></div>
+      <div class="layer" id="prize">
+        <span class="k">MIMOŘÁDNÁ VÝHRA</span>
+        <div class="t">Roční předplatné</div>
+        <div class="b">Lepsi.tv</div>
+        <div class="s">pro Maminku na celých 12 měsíců</div>
+      </div>
+      <div class="flash" id="flash"></div>
+    </div>
+    <div class="tvbar"><div class="knobs"><i></i><i></i></div><span class="brandplate">MAMINKA COLOR</span><span class="led"></span></div>
+  </div>
+  <div class="legs" aria-hidden="true"><i></i><i></i></div>
+
+  <p class="sub" id="sub" aria-live="polite"></p>
+  <div class="remote">
+    <button class="power" id="power" type="button">⏻ Zapnout</button>
+    <button id="next" type="button" hidden>Další zpráva ⏭</button>
+    <button id="voice" type="button" hidden>Hlas: zapnutý</button>
+  </div>
+
+  <section class="card" id="card" aria-live="polite">
+    <h2>Veselé Vánoce, Maminko!</h2>
+    <p id="msg"></p>
+    <div class="code"><span>Přihlašovací údaje / aktivační kód</span><strong id="code"></strong></div>
+    <p id="how"></p>
+    <p class="sign" id="sign"></p>
+    <div class="remote"><button id="again" type="button">Pustit zprávy znovu</button></div>
+  </section>
+  <p class="note">Všechny zprávy jsou smyšlené. Kromě té poslední.</p>
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+/* ====== ÚPRAVY PRO KUBU: změň texty tady ====== */
+const CONFIG = {
+  msg: 'Celý příští rok ti bude hrát televize, kdykoli a kdekoli se ti zachce: v obýváku, v kuchyni u vaření i na chalupě. Ať se ti dobře kouká!',
+  code: '',            // sem můžeš napsat kód nebo přihlašovací jméno; prázdné = zobrazí se text níže
+  codeEmpty: 'Najdeš v obálce u stromečku',
+  how: 'S nastavením ti rád pomůžu, stačí zavolat.',
+  sign: 'S láskou Kuba'
+};
+const NEWS = [
+  {kick:'ZPRÁVY', pic:'🎄', title:'Dobrý večer, Maminko', text:'Dobrý večer, Maminko. Vítejte u mimořádných vánočních zpráv. Vysíláme jen pro vás a jen dnes.'},
+  {kick:'SEVERNÍ PÓL', pic:'🎅', title:'Ježíšek hlásí rekordní sezónu', text:'Ze Severního pólu hlásí rekordní počet dárků. Na seznamu hodných lidí je letos na prvním místě jedna Maminka. Elfové potvrzují, že s velkým náskokem.'},
+  {kick:'POČASÍ', pic:'❄️', title:'Na Štědrý den 100 % cukroví', text:'A teď počasí. Na Štědrý den očekáváme stoprocentní pravděpodobnost cukroví, místy silné přejídání a večer husté sněžení papírů od dárků.'},
+  {kick:'DOPRAVA', pic:'🚗', title:'Kolona na trase lednice – gauč', text:'Doprava. Na trase lednice, gauč hlásíme kolony. Řidičům doporučujeme objížďku přes vánočku. Pozor, u bramborového salátu se tvoří zácpa.'},
+  {kick:'SPORT', pic:'🏆', title:'Kuba vyhrál soutěž o nejlepší dárek', text:'Sport. Kuba zvítězil v soutěži o nejlepší vánoční dárek. Porota byla jednomyslná. Byl v ní totiž jen on.'},
+  {kick:'MIMOŘÁDNĚ', pic:'📺', title:'Únik informací: Maminka dostane televizi navíc?', text:'Pozor, mimořádná zpráva! Do redakce právě dorazil únik informací. Maminka prý dostane celý rok televize navíc. Přerušujeme vysílání.', breaking:true}
+];
+const TICKER = 'Cukroví v ohrožení: neznámý pachatel ujídá vanilkové rohlíčky  •  Kapr se odmítá vyjádřit  •  Babička hlásí, že letos přestala péct (nikdo nevěří)  •  Stromeček překročil limit světýlek  •  Ježíšek hledá parkování  •  ';
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('msg').textContent = CONFIG.msg; $('code').textContent = CONFIG.code || CONFIG.codeEmpty;
+$('how').textContent = CONFIG.how; $('sign').textContent = CONFIG.sign;
+$('run').textContent = TICKER + TICKER;
+setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0'); }, 1000);
+
+const show = id => ['off','studio','static','prize'].forEach(l => $(l).classList.toggle('vis', l === id));
+show('off');
+
+/* ---------- hlas moderátora (čte česky, pokud to telefon umí) ---------- */
+const synth = window.speechSynthesis;
+let voiceOn = !!synth, csVoice = null;
+function pickVoice(){ try { csVoice = synth.getVoices().find(v => /^cs/i.test(v.lang)) || null; } catch(_){} }
+if (synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
+function speak(text, done){
+  let finished = false;
+  const fin = () => { if (finished) return; finished = true; $('screen').classList.remove('talk'); done(); };
+  const fallback = Math.max(5200, text.length * 75);
+  $('screen').classList.add('talk');
+  if (voiceOn && synth){
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'cs-CZ'; if (csVoice) u.voice = csVoice; u.rate = 1.02;
+      u.onend = () => setTimeout(fin, 700); u.onerror = () => setTimeout(fin, fallback);
+      synth.speak(u);
+      timer = setTimeout(fin, fallback + 9000);  /* pojistka, kdyby hlas nedal vědět */
+      return fin;
+    } catch(_){}
+  }
+  timer = setTimeout(fin, fallback);
+  return fin;
+}
+
+/* ---------- průběh vysílání ---------- */
+let i = -1, timer = null, skip = null, run = 0;
+function play(n){
+  clearTimeout(timer); i = n; const my = ++run;
+  if (i >= NEWS.length) return finale();
+  const s = NEWS[i];
+  document.body.classList.toggle('breaking', !!s.breaking);
+  $('kick').textContent = s.kick; $('title').textContent = s.title; $('pic').textContent = s.pic;
+  $('sub').textContent = s.text;
+  if (s.breaking) beep();
+  skip = speak(s.text, () => { if (my === run) play(i + 1); });
+}
+function power(){
+  chime(true);
+  $('tv').classList.add('on');
+  $('power').hidden = true; $('next').hidden = false; $('voice').hidden = !synth;
+  $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
+  show('studio');
+  play(0);
+}
+function finale(){
+  clearTimeout(timer); run++;
+  try { synth && synth.cancel(); } catch(_){}
+  $('screen').classList.remove('talk'); document.body.classList.remove('breaking');
+  $('next').hidden = true;
+  show('static'); noise(true); hiss();
+  $('sub').textContent = 'Krrrr… technická porucha… ';
+  timer = setTimeout(() => {
+    noise(false); show('prize'); chime(false); confetti();
+    $('sub').textContent = 'Mimořádná výhra pro Maminku: roční předplatné Lepsi.tv!';
+    if (voiceOn) speak('Maminko, veselé Vánoce! Dostáváš roční předplatné internetové televize Lepši tv.', () => {});
+    try { navigator.vibrate && navigator.vibrate([80,60,160]); } catch(_){}
+    $('card').classList.add('show');
+    setTimeout(() => $('card').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'}), 1600);
+  }, 1800);
+}
+$('power').addEventListener('click', power);
+$('next').addEventListener('click', () => { try { synth && synth.cancel(); } catch(_){} run++; play(i + 1); });
+$('voice').addEventListener('click', () => {
+  voiceOn = !voiceOn; $('voice').textContent = 'Hlas: ' + (voiceOn ? 'zapnutý' : 'vypnutý');
+  if (!voiceOn){ try { synth.cancel(); } catch(_){} }
+});
+$('again').addEventListener('click', () => { $('card').classList.remove('show'); scrollTo({top:0, behavior: calm?'auto':'smooth'}); show('studio'); $('next').hidden = false; play(0); });
+
+/* ---------- šum obrazovky ---------- */
+const nc = $('noise').getContext('2d'); let nOn = false;
+function noise(on){ nOn = on; if (on) (function f(){ if (!nOn) return; const im = nc.createImageData(160,120);
+  for (let k=0;k<im.data.length;k+=4){ const v = Math.random()*255|0; im.data[k]=im.data[k+1]=im.data[k+2]=v; im.data[k+3]=255; }
+  nc.putImageData(im,0,0); requestAnimationFrame(f); })(); }
+
+/* ---------- zvuky ---------- */
+let ac = null;
+function ctx(){ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, len, type, vol){ const a = ctx(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+len+.05); }
+function chime(unlock){ try { ctx(); if (unlock) return; [784,988,1175,1568].forEach((f,k) => tone(f, k*.14, .9, 'triangle', .18)); } catch(_){} }
+function beep(){ try { [0,.3,.6].forEach(t => tone(1046, t, .2, 'square', .06)); } catch(_){} }
+function hiss(){ try { const a = ctx(), len = a.sampleRate*1.7, b = a.createBuffer(1,len,a.sampleRate), d = b.getChannelData(0);
+  for (let k=0;k<len;k++) d[k] = (Math.random()*2-1)*.12; const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(); } catch(_){} }
+
+/* ---------- konfety ---------- */
+const fx = $('fx'), fc = fx.getContext('2d');
+function confetti(){
+  if (calm) return;
+  fx.width = innerWidth; fx.height = innerHeight;
+  const cols = ['#d7192f','#f2c14e','#ffffff','#2fa36b','#ff7aa2'];
+  const ps = Array.from({length:160}, () => ({x:fx.width/2, y:fx.height*.3, vx:(Math.random()-.5)*14, vy:-Math.random()*13-4, s:5+Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[Math.random()*cols.length|0]}));
+  let t = 0;
+  (function step(){ fc.clearRect(0,0,fx.width,fx.height);
+    for (const p of ps){ p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      fc.save(); fc.translate(p.x,p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); fc.restore(); }
+    if (++t < 220) requestAnimationFrame(step); else fc.clearRect(0,0,fx.width,fx.height); })();
+}
+
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+}
+</script>
+</body>
+</html>

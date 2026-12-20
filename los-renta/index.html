@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vánoční los pro Maminku</title>
+<meta name="claude:search" content="Vánoční stírací los v mobilu, který vypadá jako skutečný los: žlutý pruh s hlavní výhrou, velký nápis, výherní čísla, vaše čísla s výhrami, symbol televize jako renta a druhá hra se symboly. Každé stříbrné políčko se stírá prstem zvlášť a hlavní výhrou je roční předplatné internetové televize. Stírací los, scratch card, dárkový poukaz.">
+<meta name="theme-color" content="#ffd400">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow+Condensed:wght@500;700;800&family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14202a;--yellow:#ffd400;--red:#d7192f;--gold:#f6c445;--pink:#f9c9de;--ink:#1b1b1b;--snow:#fffaf0;--green:#0f5a3c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--snow);font:16px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:460px;margin:0 auto;padding:18px 10px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro{margin:0;text-align:center;max-width:36ch}
+.intro b{font-family:Pacifico,cursive;font-weight:400;color:var(--gold);font-size:26px;display:block;line-height:1.2;margin-bottom:4px}
+
+/* ---------- los ---------- */
+.ticket{width:100%;background:linear-gradient(180deg,#2c6b8f 0%,#1d4a66 30%,#3a2a1c 62%,#1e140c 100%);border-radius:4px;overflow:hidden;box-shadow:0 20px 60px #000c;position:relative;font-family:"Barlow Condensed",Nunito,sans-serif;color:var(--ink)}
+.topbar{background:var(--yellow);display:flex;align-items:center;gap:8px;padding:6px 10px;font-family:Oswald,sans-serif;font-weight:700;line-height:1}
+.seal{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0004}
+.topbar .main{flex:1;color:var(--red);font-size:clamp(15px,4.8vw,21px);letter-spacing:.01em}
+.topbar .price{color:#222;font-size:clamp(13px,4vw,18px);text-align:right}
+.hero{position:relative;height:clamp(250px,70vw,320px);overflow:hidden}
+.title{position:absolute;left:5%;right:5%;top:5%;display:flex;align-items:stretch;background:linear-gradient(180deg,#f2a516,#d98200);border:2px solid #8a4b00;box-shadow:0 3px 0 #0005}
+.title .tag{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(9px,2.6vw,12px);color:#5a2c00;padding:2px 3px;border-right:1.5px solid #8a4b00;text-align:center}
+.title .ltr{flex:1;display:flex;justify-content:space-between;padding:2px 6px}
+.title .ltr span{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(30px,10vw,48px);line-height:1.05;color:#fff6c9;-webkit-text-stroke:1px #7a3d00;text-shadow:0 2px 0 #7a3d00}
+.amount{position:absolute;left:4%;top:31%;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(34px,11.5vw,54px);line-height:1;color:#fff;-webkit-text-stroke:1.5px #0b2a3d;text-shadow:0 3px 0 #0b2a3d}
+.per{position:absolute;left:8%;top:49%;background:var(--yellow);color:#222;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(13px,4.2vw,19px);padding:1px 10px;border:1.5px solid #222;transform:rotate(-2deg)}
+.scene{position:absolute;right:-2%;bottom:0;width:62%}
+.play{position:relative;margin:0 8px 6px;}
+.box{background:var(--pink);border:1.5px solid #7a4d60;border-radius:4px;padding:6px}
+.drawbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:2px 4px;align-items:center;width:76%;margin-top:-58px;position:relative;z-index:1}
+.drawbox .lbl{font-size:10px;font-weight:700;line-height:1;align-self:center}
+.mini{background:#fff;border-radius:3px;height:100%;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;text-align:center;line-height:1.05}
+.c0000{border:1.5px solid #333;font-weight:700;font-size:13px;padding:0 3px;letter-spacing:.06em;justify-self:start}
+.cell{position:relative;text-align:center;line-height:1;padding:4px 1px}
+.n{display:block;font-weight:700;font-size:clamp(21px,6.6vw,29px);line-height:.95}
+.w{display:block;font-weight:500;font-size:clamp(7px,2vw,9px);text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.p{display:block;font-weight:800;font-size:clamp(13px,4vw,18px);line-height:1;margin-top:2px}
+.p small{display:block;font-weight:500;font-size:clamp(7px,2vw,9px);text-transform:uppercase}
+.tab{display:inline-block;background:var(--green);color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:14px;padding:1px 10px;margin:6px 0 0;border-radius:3px 3px 0 0}
+.yours{border-radius:0 4px 4px 4px;padding:4px 6px 6px}
+.yours .head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;padding:0 2px 2px}
+.yours .head span:last-child{border:1.5px solid #333;padding:0 3px;letter-spacing:.06em;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid .cell{border-right:1.5px dashed #9a6b80;border-bottom:1.5px dashed #9a6b80}
+.grid .cell:nth-child(5n){border-right:0}
+.grid .cell:nth-last-child(-n+5){border-bottom:0}
+.sym svg{width:62%;height:auto;display:block;margin:0 auto}
+.sym .w{margin-top:1px}
+.hra2{display:flex;align-items:center;gap:6px;margin-top:6px}
+.hra2 .box{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px}
+.hra2 .cell{border-right:1.5px dashed #9a6b80}.hra2 .cell:last-child{border-right:0}
+.hra2 .cell svg{width:52%;height:auto;display:block;margin:0 auto}
+.hra2 b{font-family:Oswald,sans-serif;font-weight:700;color:var(--yellow);font-size:clamp(22px,7vw,32px);line-height:1;transform:rotate(-4deg)}
+.ring::after{content:"";position:absolute;inset:-1px -2px;border:2.5px solid var(--red);border-radius:50%;animation:ring .5s ease-out;pointer-events:none}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px 10px;color:var(--yellow);font-size:14px;font-weight:700}
+.foot .ser{background:#fff;color:#222;padding:2px 8px;border-radius:2px;letter-spacing:.06em;flex:none;font-size:12px}
+#cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:3}
+.banner{display:none;position:absolute;left:5%;right:5%;top:36%;z-index:4;background:var(--red);color:#fff;text-align:center;border-radius:12px;padding:12px;box-shadow:0 10px 30px #0008;font-family:Nunito,sans-serif;animation:pop .5s ease-out;cursor:pointer}
+.banner.show{display:block}
+.banner b{display:block;font-size:24px;line-height:1.1}
+.banner span{font-size:15px}
+
+/* ---------- pod losem ---------- */
+.status{margin:0;font-size:14px;opacity:.85;text-align:center;min-height:2.9em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:900;border:0;border-radius:99px;padding:12px 22px;min-height:48px;cursor:pointer;background:var(--gold);color:#3a2a00}
+button.ghost{background:transparent;color:var(--snow);border:2px solid #fff6}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rules{font-size:13px;opacity:.75;max-width:42ch;margin:0}
+.rules p{margin:0 0 6px}
+.card{display:none;width:100%;background:var(--snow);color:#222;border-radius:18px;padding:22px 20px;box-shadow:0 18px 50px #0008}
+.card.show{display:block;animation:pop .5s ease-out}
+.card h2{font-family:Pacifico,cursive;font-weight:400;color:var(--red);font-size:30px;line-height:1.15;margin:0 0 8px}
+.card p{margin:0 0 10px}
+.code{border:2px dashed var(--green);border-radius:12px;padding:10px 12px;margin:12px 0;background:#f4efe2}
+.code span{display:block;font-size:13px;color:#5a5040}
+.code strong{font-size:20px;letter-spacing:.04em;color:var(--green);overflow-wrap:anywhere}
+.sign{text-align:right;font-weight:900;color:var(--green)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes ring{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.card.show,.banner,.ring::after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="intro"><b>Maminko, Ježíšek ti koupil los!</b>Setři prstem stříbrná políčka. Stírej klidně jedno po druhém, jako u opravdového losu.</p>
+
+  <div class="ticket" id="ticket">
+    <div class="topbar">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z" fill="#d7192f"/></svg></div>
+      <div class="main">12 MĚSÍCŮ TELEVIZE</div>
+      <div class="price">1 objetí</div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <div class="title"><span class="tag">VÁNOČNÍ</span><div class="ltr"><span>T</span><span>V</span><span>·</span><span>R</span><span>E</span><span>N</span><span>T</span><span>A</span></div></div>
+      <div class="amount">Lepší.TV</div>
+      <div class="per">každý měsíc po celý rok</div>
+      <svg class="scene" viewBox="0 0 200 150">
+        <path d="M150 10l22 40h-9l17 30h-10l18 32h-76l18-32h-10l17-30h-9z" fill="#1f7a4d"/>
+        <rect x="146" y="112" width="10" height="12" fill="#6b4a2f"/>
+        <circle cx="140" cy="45" r="3.5" fill="#d7192f"/><circle cx="160" cy="62" r="3.5" fill="#ffd400"/><circle cx="133" cy="78" r="3.5" fill="#fff"/><circle cx="168" cy="90" r="3.5" fill="#d7192f"/><circle cx="145" cy="98" r="3.5" fill="#ffd400"/>
+        <path d="M151 2l2.5 5 5.5.6-4 3.8 1 5.4-5-2.7-5 2.7 1-5.4-4-3.8 5.5-.6z" fill="#ffd400"/>
+        <rect x="6" y="54" width="86" height="56" rx="6" fill="#1a1a1a"/><rect x="11" y="59" width="76" height="46" rx="3" fill="#3fa9f5"/>
+        <path d="M11 92q20-14 40-4t36-6v23H11z" fill="#fff"/><circle cx="66" cy="72" r="7" fill="#ffe57a"/>
+        <rect x="40" y="110" width="18" height="5" fill="#1a1a1a"/><rect x="30" y="115" width="38" height="4" rx="2" fill="#1a1a1a"/>
+        <rect x="2" y="122" width="132" height="26" rx="8" fill="#b8323a"/><rect x="10" y="112" width="116" height="16" rx="6" fill="#d9484f"/>
+        <rect x="128" y="118" width="70" height="30" rx="5" fill="#d8b04a"/><rect x="128" y="130" width="70" height="5" fill="#d7192f"/><rect x="158" y="118" width="6" height="30" fill="#d7192f"/>
+      </svg>
+    </div>
+
+    <div class="play" id="play">
+      <div class="box drawbox" id="draw"></div>
+      <span class="tab">▾ vaše čísla</span>
+      <div class="box yours"><div class="head"><span>VAŠE ČÍSLA</span><span>000000024</span></div><div class="grid" id="grid"></div></div>
+      <div class="hra2"><div class="box" id="hra2"></div><b>hra 2</b></div>
+      <canvas id="cover" aria-label="Stírací políčka. Táhni prstem."></canvas>
+      <div class="banner" id="banner" aria-live="polite"><b>VÝHRA!</b><span>Symbol TV: roční předplatné Lepší.TV</span></div>
+    </div>
+    <div class="foot"><span>Herní instrukce najdeš pod losem ▾</span><span class="ser">MAM-2412-001</span></div>
+  </div>
+
+  <p class="status" id="status">Setřeno 0 z 34 políček</p>
+  <div class="btns"><button id="all" class="ghost" type="button">Setřít všechno najednou</button></div>
+  <div class="rules">
+    <p><b>Hra 1:</b> Najdeš-li ve VAŠICH ČÍSLECH některé z VÝHERNÍCH ČÍSEL, vyhráváš výhru uvedenou pod ním. Najdeš-li symbol TV, vyhráváš hlavní výhru: 12 měsíců televize Lepší.TV.</p>
+    <p><b>Hra 2:</b> Najdeš-li symbol DÁREK, vyhráváš výhru uvedenou pod ním.</p>
+    <p>Výhry nelze vyměnit za ponožky ani převést na sousedku. Pusinky se vyplácejí průběžně.</p>
+  </div>
+
+  <section class="card" id="card" aria-live="polite">
+    <h2>Veselé Vánoce, Maminko!</h2>
+    <p id="msg"></p>
+    <div class="code"><span>Přihlašovací údaje / aktivační kód</span><strong id="code"></strong></div>
+    <p id="how"></p>
+    <p class="sign" id="sign"></p>
+    <div class="btns"><button id="again" type="button">Stírat znovu</button></div>
+  </section>
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+/* ====== ÚPRAVY PRO KUBU: změň texty tady ====== */
+const CONFIG = {
+  msg: 'Celý příští rok ti bude hrát televize, kdykoli a kdekoli se ti zachce: v obýváku, v kuchyni u vaření i na chalupě. Ať se ti dobře kouká!',
+  code: '',            // sem můžeš napsat kód nebo přihlašovací jméno; prázdné = zobrazí se text níže
+  codeEmpty: 'Najdeš v obálce u stromečku',
+  how: 'S nastavením ti rád pomůžu, stačí zavolat.',
+  sign: 'S láskou Kuba'
+};
+/* ============================================== */
+
+/* Herní data. Výherní číslo 24 je ve vašich číslech jen jednou, symbol TV jen jednou, dárek v hře 2 jen jednou. */
+const WIN = [[24,'dvacetčtyři'],[1,'jedna'],[37,'třicetsedm'],[12,'dvanáct'],[46,'čtyřicetšest']];
+const GRID = [
+  [36,'třicetšest','100','pusinek'], [18,'osmnáct','2 000','rohlíčků'], [28,'dvacetosm','50 000','vloček'], 'TV', [6,'šest','200','objetí'],
+  [24,'dvacetčtyři','1 000','pusinek'], [27,'dvacetsedm','200','perníčků'], [43,'čtyřicettři','5 000','úsměvů'], [5,'pět','250 000','vloček'], [15,'patnáct','200','objetí'],
+  [26,'dvacetšest','20 000','úsměvů'], [42,'čtyřicetdva','10 000','vloček'], [4,'čtyři','300','perníčků'], [14,'čtrnáct','10 000','úsměvů'], [23,'dvacettři','100','pusinek'],
+  [40,'čtyřicet','300','objetí'], [3,'tři','5 000','rohlíčků'], [11,'jedenáct','2 000','vloček'], [22,'dvacetdva','400','perníčků'], [33,'třicettři','20 000','úsměvů'],
+  [2,'dva','1 000','rohlíčků'], [10,'deset','400','pusinek'], [21,'dvacetjedna','300','objetí'], [32,'třicetdva','100','perníčků'], [45,'čtyřicetpět','1 000','vloček']
+];
+const SVG = {
+  tv: '<svg viewBox="0 0 40 32"><path d="M14 2l6 6 6-6" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="2" y="8" width="36" height="22" rx="4" fill="none" stroke="#222" stroke-width="2.5"/><text x="20" y="24" font-family="Oswald,sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#222">TV</text></svg>',
+  sane: '<svg viewBox="0 0 40 28"><path d="M4 18h28q5 0 5-5" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M9 18v-6h18v6M3 23h30q4 0 4-4" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+  strom: '<svg viewBox="0 0 40 28"><path d="M20 1l8 10h-4l6 8h-4l6 7H10l6-7h-4l6-8h-4z" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/></svg>',
+  darek: '<svg viewBox="0 0 40 28"><rect x="7" y="10" width="26" height="17" fill="none" stroke="#222" stroke-width="2.2"/><path d="M5 10h30M20 10v17M20 10q-9-10-10-3t10 3q9-10 10-3t-10 3" stroke="#222" stroke-width="2.2" fill="none"/></svg>',
+  snehulak: '<svg viewBox="0 0 40 28"><circle cx="20" cy="8" r="5" fill="none" stroke="#222" stroke-width="2"/><circle cx="20" cy="20" r="7.5" fill="none" stroke="#222" stroke-width="2"/><path d="M14 3h12M16 3V0h8v3" stroke="#222" stroke-width="2" fill="none"/></svg>'
+};
+const HRA2 = [['sane','sáňky','100','pusinek'],['strom','stromeček','300','objetí'],['darek','dárek','2 000','rohlíčků'],['snehulak','sněhulák','1 000','úsměvů']];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+$('msg').textContent = CONFIG.msg; $('code').textContent = CONFIG.code || CONFIG.codeEmpty;
+$('how').textContent = CONFIG.how; $('sign').textContent = CONFIG.sign;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const num = ([n,w], id) => `<div class="cell" data-s id="${id}"><span class="n">${pad(n)}</span><span class="w">${esc(w)}</span></div>`;
+$('draw').innerHTML = num(WIN[0],'w0') + num(WIN[1],'w1') + num(WIN[2],'w2') + '<div class="mini">VÁNOČNÍ<br>LOTERIE<br>2026</div>' +
+  '<span class="lbl">VÝHERNÍ<br>ČÍSLA</span>' + num(WIN[3],'w3') + num(WIN[4],'w4') + '<span class="c0000">2412</span>';
+$('grid').innerHTML = GRID.map((c,k) => c === 'TV'
+  ? `<div class="cell sym" data-s id="tv">${SVG.tv}<span class="w">renta 12 měsíců</span><span class="p" style="font-size:clamp(10px,3vw,13px)">Lepší.TV</span></div>`
+  : `<div class="cell" data-s id="g${k}"><span class="n">${pad(c[0])}</span><span class="w">${esc(c[1])}</span><span class="p">${esc(c[2])}<small>${esc(c[3])}</small></span></div>`).join('');
+$('hra2').innerHTML = HRA2.map(([s,w,a,b],k) => `<div class="cell" data-s id="h${k}">${SVG[s]}<span class="w">${esc(w)}</span><span class="p">${esc(a)}<small>${esc(b)}</small></span></div>`).join('');
+
+/* ---------- stírací vrstva: jedno plátno, stříbro jen nad políčky ---------- */
+const play = $('play'), cv = $('cover'), cx = cv.getContext('2d', {willReadFrequently:true});
+const cells = [...play.querySelectorAll('[data-s]')];
+const MATCH = 'g5';            /* políčko s číslem 24 ve vašich číslech */
+let rects = {}, done = {}, dpr = 1, last = null, moves = 0, won = false;
+
+function paint(){
+  const pr = play.getBoundingClientRect(); dpr = Math.min(devicePixelRatio||1, 2);
+  cv.width = Math.round(pr.width*dpr); cv.height = Math.round(pr.height*dpr);
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.globalCompositeOperation = 'source-over';
+  cx.clearRect(0,0,pr.width,pr.height);
+  rects = {};
+  for (const el of cells){
+    const r = el.getBoundingClientRect(), x = r.left-pr.left+2, y = r.top-pr.top+2, w = r.width-4, h = r.height-4;
+    rects[el.id] = {x,y,w,h};
+    if (done[el.id]) continue;
+    const g = cx.createLinearGradient(x,y,x+w,y+h);
+    g.addColorStop(0,'#b9bec6'); g.addColorStop(.45,'#eef0f3'); g.addColorStop(.55,'#a9aeb7'); g.addColorStop(1,'#d9dce1');
+    cx.fillStyle = g; cx.beginPath(); cx.roundRect ? cx.roundRect(x,y,w,h,5) : cx.rect(x,y,w,h); cx.fill();
+    cx.fillStyle = '#8d939c'; cx.font = `700 ${Math.min(w,h)*.4}px "Barlow Condensed", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText('★', x+w/2, y+h/2);
+  }
+  cx.globalCompositeOperation = 'destination-out'; cx.lineCap = cx.lineJoin = 'round';
+  cx.lineWidth = Math.max(22, pr.width*.07);
+}
+function pos(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+function stroke(p){
+  cx.beginPath();
+  if (last){ cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); } else { cx.arc(p.x,p.y,cx.lineWidth/2,0,7); cx.fill(); }
+  last = p;
+  if (++moves % 6 === 0) check();
+}
+function cleared(id){
+  const {x,y,w,h} = rects[id]; const d = cx.getImageData(Math.round(x*dpr), Math.round(y*dpr), Math.max(1,Math.round(w*dpr)), Math.max(1,Math.round(h*dpr))).data;
+  let c = 0, n = 0; for (let i=3;i<d.length;i+=4*7){ n++; if (d[i] < 40) c++; } return c/n;
+}
+function reveal(id){ const {x,y,w,h} = rects[id]; cx.clearRect(x-1,y-1,w+2,h+2); done[id] = true; }
+const ring = id => $(id).classList.add('ring');
+function check(){
+  for (const id in rects) if (!done[id] && cleared(id) > .45) reveal(id);
+  if (done.w0 && done[MATCH]){ ring('w0'); ring(MATCH); }
+  if (done.h2) ring('h2');
+  const k = Object.keys(done).length;
+  let s = `Setřeno ${k} z ${cells.length} políček`;
+  if (done[MATCH] && done.w0) s += ' · Číslo 24 se shoduje: 1 000 pusinek!';
+  if (done.h2) s += ' · Dárek v hře 2: 2 000 rohlíčků!';
+  $('status').textContent = s;
+  if (!won && done.tv) win();
+}
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); last = null; stroke(pos(e)); unlock(); });
+cv.addEventListener('pointermove', e => { if (cv.hasPointerCapture(e.pointerId)) stroke(pos(e)); });
+cv.addEventListener('pointerup', () => { last = null; check(); });
+cv.addEventListener('pointercancel', () => { last = null; });
+
+function win(){
+  won = true; ring('tv'); $('all').hidden = true;
+  chime(); confetti();
+  try { navigator.vibrate && navigator.vibrate([80,60,160]); } catch(_){}
+  setTimeout(() => $('banner').classList.add('show'), 500);
+  setTimeout(() => $('card').classList.add('show'), 900);
+}
+const toCard = () => { $('banner').classList.remove('show'); $('card').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'}); };
+$('banner').addEventListener('click', toCard);
+$('all').addEventListener('click', () => { unlock(); for (const id in rects) reveal(id); check(); setTimeout(toCard, 2500); });
+$('again').addEventListener('click', () => {
+  done = {}; won = false; cells.forEach(c => c.classList.remove('ring'));
+  $('banner').classList.remove('show'); $('card').classList.remove('show'); $('all').hidden = false;
+  paint(); check(); $('ticket').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+});
+
+/* ---------- zvuk ---------- */
+let ac = null;
+function unlock(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(_){} }
+function chime(){ try { unlock(); [784,988,1175,1568].forEach((f,i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*.14;
+  o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.9);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+1); }); } catch(_){} }
+
+/* ---------- konfety ---------- */
+const fx = $('fx'), fc = fx.getContext('2d');
+function confetti(){
+  if (calm) return;
+  fx.width = innerWidth; fx.height = innerHeight;
+  const cols = ['#d7192f','#ffd400','#ffffff','#2fa36b','#ff7aa2'];
+  const ps = Array.from({length:160}, () => ({x:fx.width/2, y:fx.height*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*13-4, s:5+Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[Math.random()*cols.length|0]}));
+  let t = 0;
+  (function step(){ fc.clearRect(0,0,fx.width,fx.height);
+    for (const p of ps){ p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      fc.save(); fc.translate(p.x,p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); fc.restore(); }
+    if (++t < 220) requestAnimationFrame(step); else fc.clearRect(0,0,fx.width,fx.height); })();
+}
+
+/* start až po načtení písma (jinak by se políčka změřila špatně) */
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { paint(); check(); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(paint, 250); });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+}
+</script>
+</body>
+</html>

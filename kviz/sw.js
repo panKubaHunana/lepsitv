@@ -1,6 +1,6 @@
 // Service worker = skript, který drží offline kopii aplikace.
 // Při každé změně index.html zvyš číslo verze (v1 -> v2), jinak telefon ukáže starou verzi.
-const CACHE = 'lepsitv-kviz-v1';
+const CACHE = 'lepsitv-kviz-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });

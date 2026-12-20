@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kdo chce vyhrát rok televize?</title>
-<meta name="claude:search" content="Vánoční vědomostní kvíz v mobilu ve stylu televizní soutěže: sedm lehkých otázek se čtyřmi odpověďmi, žebříček výher, žolíky padesát na padesát, telefon a rada publika. Hlavní výhrou je roční předplatné internetové televize. Soutěžní kvíz, quiz show, dárkový poukaz.">
+<meta name="claude:search" content="Vánoční vědomostní kvíz v mobilu ve stylu televizní soutěže: patnáct lehkých otázek, tabulka výher s garantovanými částkami, potvrzení konečné odpovědi se čtyřmi odpověďmi, žebříček výher, žolíky padesát na padesát, telefon a rada publika. Hlavní výhrou je roční předplatné internetové televize. Soutěžní kvíz, quiz show, dárkový poukaz.">
 <meta name="theme-color" content="#0a0a3a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -94,6 +94,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes blink{50%{filter:brightness(1.5)}}
 .ans.good>span{animation:blink .35s 3}
 @media(prefers-reduced-motion:reduce){body::before,.card.show,.ans.good>span{animation:none}.poll div i{transition:none}}
+.confirm{display:none;text-align:center;background:#ff9d0022;border:1px solid var(--orange);border-radius:14px;padding:10px}
+.confirm.on{display:block}.confirm p{margin:0 0 8px;font-family:Montserrat,sans-serif;font-weight:800}
+.rules p{margin:0 0 4px;font-size:14px}
+.ladder{font-size:14px;gap:2px}.ladder li{padding:3px 14px}
 </style>
 </head>
 <body>
@@ -102,9 +106,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   <!-- úvod -->
   <section class="stage on" id="intro">
-    <p class="lead"><strong>Dobrý večer, Maminko!</strong>Vítej ve vánočním speciálu. Čeká tě 7 lehkých otázek. Za každou správnou odpověď postoupíš o stupínek výš a na vrcholu je hlavní výhra.</p>
+    <p class="lead"><strong>Dobrý večer, Maminko!</strong>Vítej ve vánočním speciálu. Hraje se podle pravidel slavné televizní soutěže: 15 otázek, 3 nápovědy a dvě garantované částky.</p>
     <ol class="ladder" id="ladder0"></ol>
-    <p class="note">Máš tři žolíky: 50:50, telefon Kubovi a radu publika. A když se spleteš, nic se neděje: můžeš to zkusit znovu.</p>
+    <div class="host rules">
+      <p><b>Pravidla hry</b></p>
+      <p>1. Na každou otázku jsou 4 odpovědi, správná je vždy jen jedna.</p>
+      <p>2. Odpověď musíš potvrdit: „Je to vaše konečná odpověď?“</p>
+      <p>3. Správná odpověď = postup o stupínek výš.</p>
+      <p>4. Garantované částky jsou na 5. otázce (10 000 Kč) a na 10. otázce (320 000 Kč). Při špatné odpovědi spadneš na poslední garantovanou částku.</p>
+      <p>5. Kdykoli můžeš odstoupit a odejít s tím, co už máš.</p>
+      <p>6. Nápovědy (každá jen jednou): 50:50, přítel na telefonu (30 sekund) a rada publika.</p>
+      <p>7. Kdo odpoví na všech 15 otázek, vyhrává hlavní výhru.</p>
+    </div>
     <div class="btns"><button id="start" type="button">Hrajeme!</button></div>
   </section>
 
@@ -112,27 +125,38 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <section class="stage" id="game">
     <div class="top">
       <div class="jokers">
-        <button class="joker" id="j50" type="button" aria-label="Žolík 50 na 50">50:50</button>
-        <button class="joker" id="jtel" type="button" aria-label="Žolík telefon Kubovi"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button>
-        <button class="joker" id="jpub" type="button" aria-label="Žolík rada publika"><svg viewBox="0 0 24 24"><circle cx="6" cy="8" r="2.6" fill="#fff"/><circle cx="12" cy="7" r="3" fill="#fff"/><circle cx="18" cy="8" r="2.6" fill="#fff"/><path d="M1 19c0-4 2.4-6 5-6s5 2 5 6zM7 19c0-4.5 2.4-7 5-7s5 2.5 5 7zM13 19c0-4 2.4-6 5-6s5 2 5 6z" fill="#fff"/></svg></button>
+        <button class="joker" id="j50" type="button" aria-label="Nápověda 50 na 50">50:50</button>
+        <button class="joker" id="jtel" type="button" aria-label="Nápověda přítel na telefonu"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button>
+        <button class="joker" id="jpub" type="button" aria-label="Nápověda rada publika"><svg viewBox="0 0 24 24"><circle cx="6" cy="8" r="2.6" fill="#fff"/><circle cx="12" cy="7" r="3" fill="#fff"/><circle cx="18" cy="8" r="2.6" fill="#fff"/><path d="M1 19c0-4 2.4-6 5-6s5 2 5 6zM7 19c0-4.5 2.4-7 5-7s5 2.5 5 7zM13 19c0-4 2.4-6 5-6s5 2 5 6z" fill="#fff"/></svg></button>
       </div>
       <div class="for" id="for"></div>
     </div>
     <div class="hex q"><span id="question"></span></div>
     <div class="answers" id="answers"></div>
+    <div class="confirm" id="confirm"><p>Je to vaše konečná odpověď?</p><div class="btns"><button id="yes" type="button">Ano, konečná</button><button id="no" class="ghost" type="button">Ne, ještě přemýšlím</button></div></div>
     <div class="host" id="host" aria-live="polite"></div>
+    <div class="btns"><button id="table" class="ghost" type="button">Tabulka výher</button><button id="quit" class="ghost" type="button">Odstoupit</button></div>
   </section>
 
-  <div class="bar" id="bar"><div class="hex"><span>ROK TELEVIZE<br>Lepší.TV</span></div></div>
+  <!-- konec hry bez hlavní výhry -->
+  <section class="stage" id="end">
+    <div class="bar on"><div class="hex"><span id="endSum"></span></div></div>
+    <div class="host" id="endText"></div>
+    <div class="btns"><button id="retry" type="button">Hrát znovu</button></div>
+  </section>
+
+  <div class="bar" id="bar"><div class="hex"><span>10 000 000 Kč</span></div></div>
 
   <section class="card" id="card" aria-live="polite">
     <h2>Veselé Vánoce, Maminko!</h2>
+    <p><b>Místo 10 milionů dostáváš něco lepšího: roční předplatné Lepší.TV.</b></p>
     <p id="msg"></p>
     <div class="code"><span>Přihlašovací údaje / aktivační kód</span><strong id="code"></strong></div>
     <p id="how"></p>
     <p class="sign" id="sign"></p>
     <div class="btns"><button id="again" type="button">Hrát znovu</button></div>
   </section>
+  <p class="note">Všechny částky jsou smyšlené. Kromě té poslední výhry.</p>
 </main>
 
 <div class="over" id="over"><div class="box"><h3 id="overT"></h3><div id="overB"></div><div class="btns" style="margin-top:12px"><button id="overX" type="button">Zpět ke hře</button></div></div></div>
@@ -146,22 +170,33 @@ const CONFIG = {
   code: '',            // sem můžeš napsat kód nebo přihlašovací jméno; prázdné = zobrazí se text níže
   codeEmpty: 'Najdeš v obálce u stromečku',
   how: 'S nastavením ti rád pomůžu, stačí zavolat.',
-  sign: 'S láskou Kuba'
+  sign: 'S láskou Kuba',
+  friend: 'Kuba'       // kdo je „přítel na telefonu“
 };
-/* Otázky: první odpověď v seznamu je vždy ta správná (v aplikaci se zamíchají).
-   Můžeš je klidně nahradit rodinnými otázkami. */
+/* 15 otázek. První odpověď v seznamu je vždy ta správná (v aplikaci se zamíchají). */
 const QUESTIONS = [
-  {q:'Co se tradičně dává na Štědrý den pod stromeček?', a:['Dárky','Brambory','Lyže','Sekačka na trávu']},
-  {q:'Kolik měsíců má jeden rok?', a:['12','7','24','Záleží na počasí']},
-  {q:'Co se v Česku tradičně jí ke štědrovečerní večeři?', a:['Kapr a bramborový salát','Pizza s ananasem','Sushi','Knedlo vepřo zelo']},
-  {q:'Kdo u nás podle tradice nosí dárky?', a:['Ježíšek','Pošťák','Soused od vedle','Kominík']},
-  {q:'Který den je Štědrý den?', a:['24. prosince','1. ledna','31. prosince','1. dubna']},
-  {q:'Co se dává na úplný vršek vánočního stromečku?', a:['Hvězda nebo špička','Ponožka','Hrnec','Kapr']},
-  {q:'Otázka za hlavní výhru: Kdo je nejlepší maminka na světě?', a:['Ty','Ty','Ty','Ty'], all:true}
+  {q:'Co udělá sněhulák, když mu je moc teplo?', a:['Roztaje','Zatancuje polku','Zavolá hasiče','Jde do sauny']},
+  {q:'Kolik nohou má vánoční kapr?', a:['Žádnou','Dvě','Čtyři','Záleží na velikosti vany']},
+  {q:'Co se v prosinci peče v každé správné kuchyni?', a:['Cukroví','Asfalt','Cihly','Pneumatiky']},
+  {q:'Kdo u nás podle tradice nosí dárky?', a:['Ježíšek','Pošťák na koloběžce','Kominík','Soused s žebříkem']},
+  {q:'Jak se říká večeru 24. prosince?', a:['Štědrý večer','Lakomý večer','Šetrný večer','Ospalý večer']},
+  {q:'Co se věší nad dveře, aby se pod tím lidé políbili?', a:['Jmelí','Kytara','Pánev','Ponožka']},
+  {q:'Kde tradičně „bydlí“ kapr pár dní před Štědrým dnem?', a:['Ve vaně','V pračce','V lednici vedle piva','V autě']},
+  {q:'Co se o Vánocích pouští po vodě v ořechových skořápkách?', a:['Lodičky se svíčkami','Rybičky','Mobilní telefony','Klíče od auta']},
+  {q:'Co znamená hvězdička uvnitř rozkrojeného jablka?', a:['Zdraví a štěstí','Že je jablko vadné','Že zítra bude pršet','Že bude sněžit cukroví']},
+  {q:'Proč svobodná dívka o Vánocích hází přes rameno střevícem?', a:['Chce vědět, jestli se vdá','Trénuje na olympiádu','Zahání kocoura','Uklízí předsíň']},
+  {q:'Kdo se podle pověsti ukáže tomu, kdo vydrží na Štědrý den celý den nejíst?', a:['Zlaté prasátko','Zlatý kapr','Stříbrný sob','Platinový kocour']},
+  {q:'Která zvířata táhnou Santovy saně?', a:['Sobi','Krávy','Pštrosi','Tučňáci']},
+  {q:'Co se o Vánocích tradičně zpívá?', a:['Koledy','Hokejová hymna','Písně z reklam','Nic, jen se jí']},
+  {q:'Kolik měsíců má jeden rok?', a:['12','10','13','Tolik, kolik je druhů cukroví']},
+  {q:'Otázka za 10 000 000 Kč: Kdo je nejlepší maminka na světě?', a:['Ty','Ty','Ty','Ty'], all:true}
 ];
-const LADDER = ['pusinka','vanilkový rohlíček','perníček','kus vánočky','objetí','obrovské objetí','ROK TELEVIZE Lepší.TV'];
 /* ============================================== */
 
+/* Tabulka výher přesně podle soutěže; garantované stupně 5 a 10 */
+const MONEY = [1000,2000,3000,5000,10000,20000,40000,80000,160000,320000,640000,1250000,2500000,5000000,10000000];
+const SAFE = [4, 9];
+const fmt = v => v.toLocaleString('cs-CZ').replace(/\s/g,' ') + ' Kč';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,71 +204,109 @@ const L = 'ABCD';
 $('msg').textContent = CONFIG.msg; $('code').textContent = CONFIG.code || CONFIG.codeEmpty;
 $('how').textContent = CONFIG.how; $('sign').textContent = CONFIG.sign;
 
-let n = 0, order = [], busy = false, used = {};
+let n = 0, order = [], busy = false, picked = null, telTimer = null;
 function ladder(el, now){
-  el.innerHTML = LADDER.map((t,k) => `<li class="${k===now?'now':''} ${k<now?'done':''} ${k===LADDER.length-1?'safe':''}"><b>${k+1}</b><span>${esc(t)}</span></li>`).join('');
+  el.innerHTML = MONEY.map((v,k) => `<li class="${k===now?'now':''} ${k<now?'done':''} ${SAFE.includes(k)||k===14?'safe':''}"><b>${k+1}</b><span>${fmt(v)}</span></li>`).join('');
 }
 ladder($('ladder0'), -1);
-
+const won = () => n > 0 ? MONEY[n-1] : 0;                       /* co už má jistě (otázky 1..n zodpovězené) */
+const guaranteed = () => n > 9 ? MONEY[9] : n > 4 ? MONEY[4] : 0;
 function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+const HOST = ['Začneme zlehka. Tohle zvládneš i s jedním okem na pečení.','Výborně. Publikum už tleská.','Jde to jako po másle. Vlastně jako po vánočním másle.','Ještě jedna a máš první garantovanou částku!','Otázka za 10 000 Kč. Tu už ti nikdo nevezme.',
+  'Jsi za první garantovanou částkou. Teď můžeš riskovat s klidem.','Kuba v zákulisí nervózně ujídá cukroví.','Tahle je zrádná. Ale jen trochu.','Napětí by se dalo krájet jako vánočka.','Otázka za 320 000 Kč, druhá garantovaná částka!',
+  'Jsme za druhou garantovanou částkou. Jde se na miliony!','Přes milion! Studio ztichlo.','Tohle by nevěděl ani Ježíšek. Ale ty jo.','Předposlední otázka. Sedíš pohodlně?','Maminko, jsme u otázky za 10 milionů.'];
 function show(k){
-  n = k; busy = false; const Q = QUESTIONS[n];
+  n = k; busy = false; picked = null; $('confirm').classList.remove('on');
   order = shuffle([0,1,2,3]);
-  $('question').textContent = Q.q;
-  $('for').innerHTML = `Otázka ${n+1} ze ${QUESTIONS.length}<span>${esc(LADDER[n])}</span>`;
-  $('answers').innerHTML = order.map((ai,pos) => `<button class="hex ans" type="button" data-ai="${ai}"><span><i>${L[pos]}:</i>${esc(Q.a[ai])}</span></button>`).join('');
-  $('host').innerHTML = n === QUESTIONS.length-1 ? '<b>Moderátor:</b> Maminko, jsme u otázky za hlavní výhru. Napětí by se dalo krájet jako vánočka.' :
-    ['<b>Moderátor:</b> Začneme zlehka. Tohle zvládneš i s jedním okem na pečení.','<b>Moderátor:</b> Výborně. Jdeme dál, publikum už tleská.','<b>Moderátor:</b> Pořád to jde jako po másle. Vlastně jako po vánočním másle.','<b>Moderátor:</b> Polovina za námi! Kuba v zákulisí nervózně ujídá cukroví.','<b>Moderátor:</b> Tahle je zrádná. Ale jen trochu.','<b>Moderátor:</b> Ještě jedna a jsme u hlavní výhry!'][n];
+  $('question').textContent = QUESTIONS[n].q;
+  $('for').innerHTML = `Otázka ${n+1} z 15<span>za ${fmt(MONEY[n])}</span>`;
+  $('answers').innerHTML = order.map((ai,pos) => `<button class="hex ans" type="button" data-ai="${ai}"><span><i>${L[pos]}:</i>${esc(QUESTIONS[n].a[ai])}</span></button>`).join('');
+  $('host').innerHTML = '<b>Moderátor:</b> ' + esc(HOST[n]);
+  $('quit').hidden = n === 0;
 }
 $('answers').addEventListener('click', e => {
-  const b = e.target.closest('.ans'); if (!b || busy || b.classList.contains('bad')) return;
-  busy = true; unlock();
-  const Q = QUESTIONS[n], ok = Q.all || b.dataset.ai === '0';
-  b.classList.add('pick'); suspense();
-  $('host').innerHTML = '<b>Moderátor:</b> Je to tvoje konečná odpověď? … Zamykáme!';
+  const b = e.target.closest('.ans'); if (!b || busy || b.classList.contains('gone')) return;
+  unlock(); $('answers').querySelectorAll('.ans').forEach(x => x.classList.remove('pick'));
+  b.classList.add('pick'); picked = b; $('confirm').classList.add('on');
+});
+$('no').addEventListener('click', () => { picked && picked.classList.remove('pick'); picked = null; $('confirm').classList.remove('on'); });
+$('yes').addEventListener('click', () => {
+  if (!picked || busy) return; busy = true; $('confirm').classList.remove('on');
+  const Q = QUESTIONS[n], b = picked, ok = Q.all || b.dataset.ai === '0';
+  suspense(); $('host').innerHTML = '<b>Moderátor:</b> Zamykáme… a správná odpověď je…';
   setTimeout(() => {
     b.classList.remove('pick');
     if (ok){
       if (Q.all) $('answers').querySelectorAll('.ans').forEach(x => x.classList.add('good')); else b.classList.add('good');
       good();
-      $('host').innerHTML = Q.all ? '<b>Moderátor:</b> Všechny čtyři odpovědi jsou správně! Tohle se v naší soutěži ještě nestalo.' : '<b>Moderátor:</b> Správně! ' + esc(['Bravo!','Přesně tak!','Jako když bičem mrská!','Neomylně!'][Math.random()*4|0]);
-      setTimeout(() => n === QUESTIONS.length-1 ? finale() : between(), 1600);
+      $('host').innerHTML = Q.all ? '<b>Moderátor:</b> Všechny čtyři odpovědi jsou správně! Tohle se v naší soutěži ještě nestalo.' : `<b>Moderátor:</b> Správně! Máš ${fmt(MONEY[n])}.`;
+      setTimeout(() => n === 14 ? finale() : between(), 1700);
     } else {
-      b.classList.add('bad'); bad(); busy = false;
-      $('host').innerHTML = '<b>Moderátor:</b> Ale ne… To nebylo ono. Nevadí, u nás se o Vánocích odpouští. Zkus jinou odpověď!';
+      b.classList.add('bad'); right().classList.add('good'); bad();
+      setTimeout(() => endGame(guaranteed(), 'wrong'), 2200);
     }
-  }, 1700);
+  }, 2000);
 });
 function between(){
-  overlay('Postupuješ dál!', `<ol class="ladder" id="lad"></ol>`, () => show(n+1), 'Další otázka');
+  const isSafe = SAFE.includes(n);
+  overlay(isSafe ? 'Garantovaná částka!' : 'Správně, jdeme dál!', `${isSafe ? `<p style="text-align:center;margin:0 0 8px">${fmt(MONEY[n])} už ti nikdo nevezme.</p>` : ''}<ol class="ladder" id="lad"></ol>`, () => show(n+1), 'Další otázka');
   ladder($('lad'), n+1);
 }
 function overlay(t, html, after, btn){
   $('overT').textContent = t; $('overB').innerHTML = html; $('overX').textContent = btn || 'Zpět ke hře';
-  $('over').classList.add('on'); $('overX').onclick = () => { $('over').classList.remove('on'); after && after(); };
+  $('over').classList.add('on'); $('overX').onclick = () => { clearInterval(telTimer); $('over').classList.remove('on'); after && after(); };
 }
-$('start').addEventListener('click', () => { unlock(); good(); document.body.classList.add('playing'); $('intro').classList.remove('on'); $('game').classList.add('on'); show(0); });
+$('table').addEventListener('click', () => { overlay('Tabulka výher', '<ol class="ladder" id="lad"></ol>'); ladder($('lad'), n); });
+$('quit').addEventListener('click', () => {
+  if (busy) return;
+  overlay('Opravdu chceš odstoupit?', `<p style="text-align:center">Odejdeš s částkou <b>${fmt(won())}</b>. Na hlavní výhru to ale nebude.</p><div class="btns"><button id="quitYes" type="button" class="ghost">Ano, odstupuji</button></div>`, null, 'Ne, hraju dál');
+  $('quitYes').onclick = () => { $('over').classList.remove('on'); endGame(won(), 'quit'); };
+});
+function endGame(sum, why){
+  $('game').classList.remove('on'); document.body.classList.remove('playing'); $('end').classList.add('on');
+  $('endSum').textContent = fmt(sum);
+  $('endText').innerHTML = (why === 'wrong'
+    ? `<b>Moderátor:</b> Ach jo, to nebylo ono. Podle pravidel odcházíš s garantovanou částkou ${fmt(sum)}.`
+    : `<b>Moderátor:</b> Rozumné rozhodnutí. Odcházíš s částkou ${fmt(sum)}.`) +
+    ' Ale pozor: ve vánočním speciálu má Maminka neomezený počet pokusů. Hlavní výhra na tebe pořád čeká!';
+}
+$('retry').addEventListener('click', restart);
+$('start').addEventListener('click', () => { unlock(); good(); restart(); });
+function restart(){
+  ['j50','jtel','jpub'].forEach(id => $(id).disabled = false);
+  ['intro','end'].forEach(id => $(id).classList.remove('on')); $('card').classList.remove('show'); $('bar').classList.remove('on');
+  document.body.classList.add('playing'); $('game').classList.add('on'); show(0); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'});
+}
 
-/* ---------- žolíci ---------- */
+/* ---------- nápovědy (každá jednou za hru) ---------- */
 const right = () => [...$('answers').querySelectorAll('.ans')].find(x => x.dataset.ai === '0');
-$('j50').addEventListener('click', () => {
-  if (busy) return; if (QUESTIONS[n].all) { $('host').innerHTML = '<b>Moderátor:</b> Tady žolíka nepotřebuješ, Maminko. Tuhle odpověď znáš nejlíp.'; return; } used.j50 = $('j50').disabled = true;
-  const wrong = shuffle([...$('answers').querySelectorAll('.ans')].filter(x => x.dataset.ai !== '0' && !x.classList.contains('bad')));
-  wrong.slice(0, Math.max(0, wrong.length - 1)).slice(0,2).forEach(x => x.classList.add('gone'));
+function joker(id, fn){ $(id).addEventListener('click', () => {
+  if (busy) return;
+  if (QUESTIONS[n].all){ $('host').innerHTML = '<b>Moderátor:</b> Tady nápovědu nepotřebuješ, Maminko. Tuhle odpověď znáš nejlíp.'; return; }
+  $(id).disabled = true; $('no').click(); fn();
+}); }
+joker('j50', () => {
+  shuffle([...$('answers').querySelectorAll('.ans')].filter(x => x.dataset.ai !== '0')).slice(0,2).forEach(x => x.classList.add('gone'));
   $('host').innerHTML = '<b>Moderátor:</b> Počítač odebral dvě špatné odpovědi. Zbyly dvě.';
 });
-$('jtel').addEventListener('click', () => {
-  if (busy) return; if (QUESTIONS[n].all) { $('host').innerHTML = '<b>Moderátor:</b> Tady žolíka nepotřebuješ, Maminko. Tuhle odpověď znáš nejlíp.'; return; } used.jtel = $('jtel').disabled = true;
-  const r = right(), letter = r.querySelector('i').textContent.replace(':','');
-  overlay('Telefon Kubovi', `<p>Crrr… crrr…</p><p><b>Kuba:</b> „Ahoj mami! Na tohle vím odpověď určitě. Dal bych <b>${esc(letter)}</b>. A kdyby to nevyšlo, tak zítra přijedu a vysvětlím to osobně.“</p>`);
+joker('jtel', () => {
+  const letter = right().querySelector('i').textContent.replace(':','');
+  let t = 30;
+  overlay('Přítel na telefonu', `<p style="text-align:center;font-size:40px;font-weight:900;margin:0;color:var(--gold)" id="tt">30</p><p id="tx">Crrr… crrr… Volá se příteli: ${esc(CONFIG.friend)}.</p>`, null, 'Zavěsit');
+  setTimeout(() => { if ($('tx')) $('tx').innerHTML = `<b>${esc(CONFIG.friend)}:</b> „Ahoj mami! Tohle vím na sto procent. Dal bych <b>${esc(letter)}</b>. A kdyby to nevyšlo, zítra přijedu a vysvětlím to osobně.“`; }, 2500);
+  telTimer = setInterval(() => { t--; if ($('tt')) $('tt').textContent = t; if (t <= 0){ clearInterval(telTimer); if ($('tx')) $('tx').innerHTML += '<br><b>Čas vypršel.</b>'; } }, 1000);
 });
-$('jpub').addEventListener('click', () => {
-  if (busy) return; if (QUESTIONS[n].all) { $('host').innerHTML = '<b>Moderátor:</b> Tady žolíka nepotřebuješ, Maminko. Tuhle odpověď znáš nejlíp.'; return; } used.jpub = $('jpub').disabled = true;
+joker('jpub', () => {
   const btns = [...$('answers').querySelectorAll('.ans')];
-  let rest = 30; const vals = btns.map(b => b.dataset.ai === '0' ? 0 : (b.classList.contains('gone') ? 0 : 1));
-  const wrongCount = vals.filter(v => v).length; const pc = btns.map((b,k) => b.dataset.ai === '0' ? 70 : (vals[k] ? Math.round(rest / wrongCount) : 0));
-  overlay('Rada publika', `<div class="poll">${btns.map((b,k) => `<div>${pc[k]} %<i style="height:0" data-h="${pc[k]}"></i>${L[k]}</div>`).join('')}</div><p style="text-align:center;margin:8px 0 0">Publikum hlasovalo. A jedna paní vzadu hlasovala dvakrát.</p>`);
-  requestAnimationFrame(() => setTimeout(() => $('overB').querySelectorAll('i').forEach(i => i.style.height = i.dataset.h + '%'), 50));
+  const live = btns.filter(b => !b.classList.contains('gone') && b.dataset.ai !== '0');
+  const pc = btns.map(b => b.dataset.ai === '0' ? 0 : (live.includes(b) ? 1 : 0));
+  let rest = live.length ? 100 - 64 - Math.round(Math.random()*12) : 0; let top = 100 - rest;
+  btns.forEach((b,k) => { if (b.dataset.ai === '0') pc[k] = top; });
+  const share = live.length ? rest / live.length : 0;
+  btns.forEach((b,k) => { if (live.includes(b)) pc[k] = Math.round(share); });
+  overlay('Rada publika', `<div class="poll">${btns.map((b,k) => `<div>${pc[k]} %<i style="height:0" data-h="${pc[k]}"></i>${L[k]}</div>`).join('')}</div><p style="text-align:center;margin:8px 0 0">Publikum hlasovalo. Jedna paní vzadu hlasovala dvakrát.</p>`);
+  setTimeout(() => $('overB').querySelectorAll('i').forEach(i => i.style.height = i.dataset.h + '%'), 80);
 });
 
 /* ---------- finále ---------- */
@@ -244,11 +317,7 @@ function finale(){
   try { navigator.vibrate && navigator.vibrate([80,60,160]); } catch(_){}
   setTimeout(() => { $('card').classList.add('show'); $('card').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'}); }, 1800);
 }
-$('again').addEventListener('click', () => {
-  used = {}; ['j50','jtel','jpub'].forEach(id => $(id).disabled = false);
-  $('card').classList.remove('show'); $('bar').classList.remove('on'); document.body.classList.add('playing');
-  $('game').classList.add('on'); show(0); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'});
-});
+$('again').addEventListener('click', restart);
 
 /* ---------- zvuky ---------- */
 let ac = null;
@@ -256,7 +325,7 @@ function unlock(){ try { ac = ac || new (window.AudioContext || window.webkitAud
 function tone(f, t0, len, type, vol){ try { unlock(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
   o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+len);
   o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len+.05); } catch(_){} }
-const suspense = () => { tone(110,0,1.6,'sawtooth',.05); tone(165,0,1.6,'sine',.08); };
+const suspense = () => { tone(110,0,1.9,'sawtooth',.05); tone(165,0,1.9,'sine',.08); };
 const good = () => [523,659,784,1046].forEach((f,k) => tone(f, k*.1, .5, 'triangle', .15));
 const bad = () => { tone(196,0,.5,'square',.06); tone(147,.25,.6,'square',.06); };
 const fanfare = () => [523,523,523,659,784,659,784,1046].forEach((f,k) => tone(f, k*.16, .5, 'triangle', .16));
